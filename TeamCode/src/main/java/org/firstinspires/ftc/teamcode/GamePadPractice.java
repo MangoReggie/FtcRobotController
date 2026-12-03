@@ -1,13 +1,20 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 @TeleOp
 public class GamePadPractice extends OpMode {
+    DcMotor testMotor;
     @Override
+
     public void init() {
         // runs ONCE
+
+        testMotor = hardwareMap.get(DcMotor.class, "testMotor");
+
     }
 
     @Override
@@ -18,6 +25,10 @@ public class GamePadPractice extends OpMode {
         telemetry.addData("x",gamepad1.left_stick_x);
         telemetry.addData("y",speedForward);
         telemetry.addData("A/X Button",gamepad1.a);
+
+        double motorSpeed = -gamepad1.left_stick_y;
+        testMotor.setPower(gamepad1.left_stick_y);
+
     }
 
     /*
