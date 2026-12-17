@@ -14,9 +14,9 @@ public class TeamMemberPractice extends OpMode {
     }
 
     double squareInputWithSign(double input){
-        double output = input * input;
+        double output = input * input; // output = input^2
 
-        if (input < 0){
+        if (input < 0){ // Ensure sign is kept
             output *= -1;
         }
         return output;

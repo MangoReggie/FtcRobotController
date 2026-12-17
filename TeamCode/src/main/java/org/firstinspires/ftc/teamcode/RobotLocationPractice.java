@@ -7,7 +7,7 @@ public class RobotLocationPractice {
     public RobotLocationPractice(double angle){
         this.angle = angle;
     }
-    public  double getHeading(){
+    public double getHeading(){
         // this method normalizes robot heading between -180 and 180
         // this helps to calculate turn angles...
 
@@ -20,8 +20,15 @@ public class RobotLocationPractice {
         }
         return angle; // return normalized angle
     }
+    public void turnRobot(double angleChange){
+        angle += angleChange;
+    }
 
     public void setAngle(double angle){
         this.angle = angle;
+    }
+
+    public double getAngle(){
+        return this.angle;
     }
 }
